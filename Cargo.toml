@@ -24,6 +24,7 @@ shlex="1"
 glob="0.3"
 rust-ini="0.21"
 simd-json="0.19"
+reed-solomon-erasure="6"
 toml_edit=">=0.22"
 [workspace]
 [[bin]]
@@ -114,5 +115,10 @@ doc=false
 [[bin]]
 name="rthuman"
 path="fuzz_targets/rthuman.rs"
+test=false
+doc=false
+[[bin]]
+name="rsrt"
+path="fuzz_targets/rsrt.rs"
 test=false
 doc=false
