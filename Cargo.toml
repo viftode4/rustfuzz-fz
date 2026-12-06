@@ -111,3 +111,8 @@ name="difftoml"
 path="fuzz_targets/difftoml.rs"
 test=false
 doc=false
+[[bin]]
+name="rthuman"
+path="fuzz_targets/rthuman.rs"
+test=false
+doc=false
