@@ -23,6 +23,8 @@ csv="1"
 shlex="1"
 glob="0.3"
 rust-ini="0.21"
+simd-json="0.14"
+toml_edit="0.22"
 [workspace]
 [[bin]]
 name="httpdate"
@@ -97,5 +99,15 @@ doc=false
 [[bin]]
 name="iniparser"
 path="fuzz_targets/iniparser.rs"
+test=false
+doc=false
+[[bin]]
+name="diffjson"
+path="fuzz_targets/diffjson.rs"
+test=false
+doc=false
+[[bin]]
+name="difftoml"
+path="fuzz_targets/difftoml.rs"
 test=false
 doc=false
