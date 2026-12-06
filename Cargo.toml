@@ -9,7 +9,7 @@ cargo-fuzz=true
 libfuzzer-sys="0.4"
 httpdate="1"
 toml="1"
-serde_json="1"
+serde_json={version="1",features=["float_roundtrip"]}
 serde_yaml="0.9"
 bytes="1"
 rustls-pemfile="2"
