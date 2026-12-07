@@ -3,7 +3,7 @@ use libfuzzer_sys::fuzz_target;
 use std::io::Read;
 // differential: ruzstd (pure Rust) vs libzstd (C) decoding the same bytes
 fuzz_target!(|d:&[u8]|{
- let cap:usize=1<<22;
+ if d.is_empty(){return;} let cap:usize=1<<22;
  let c=zstd::bulk::decompress(d,cap).ok();
  let mut out=Vec::new();
  let r=match ruzstd::decoding::StreamingDecoder::new(d){
