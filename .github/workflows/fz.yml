@@ -17,6 +17,12 @@ jobs:
           cargo +nightly fuzz build --fuzz-dir . 2>&1 | tail -30
           mkdir -p corp art
           for t in ${{ inputs.targets }}; do echo "== $t"; mkdir -p corp/$t; cargo +nightly fuzz run --fuzz-dir . $t corp/$t -- -max_len=2048 -max_total_time=${{ inputs.secs }} 2>&1 | tail -40; done 2>&1 | tee out.txt
+          for f in artifacts/*/crash-*; do [ -f "$f" ] || continue; echo "## $f"; xxd "$f" | head -40; b=$(basename $(dirname $f)); ./target/x86_64-unknown-linux-gnu/release/$b "$f" 2>&1 | grep -v '^ *#' | head -15; done 2>&1 | tee -a out.txt
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: out, path: "fuzz/out.txt\nfuzz/fuzz/artifacts", if-no-files-found: ignore}
+        with:
+          name: out
+          path: |
+            fuzz/out.txt
+            fuzz/artifacts
+          if-no-files-found: ignore
