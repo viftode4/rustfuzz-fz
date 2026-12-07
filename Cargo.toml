@@ -29,6 +29,8 @@ reed-solomon-erasure="6"
 toml_edit=">=0.22"
 ruzstd="0.9"
 zstd="0.13"
+url="2"
+hickory-proto="0.25"
 [workspace]
 [[bin]]
 name="httpdate"
@@ -133,5 +135,15 @@ doc=false
 [[bin]]
 name="zstddiff"
 path="fuzz_targets/zstddiff.rs"
+test=false
+doc=false
+[[bin]]
+name="urlidem"
+path="fuzz_targets/urlidem.rs"
+test=false
+doc=false
+[[bin]]
+name="dnsmsg"
+path="fuzz_targets/dnsmsg.rs"
 test=false
 doc=false
