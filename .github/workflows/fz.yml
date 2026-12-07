@@ -11,6 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
+          mkdir fuzz && cp -r Cargo.toml Cargo.lock fuzz_targets src c_json c_toml fuzz/ && cd fuzz
           rustup toolchain install nightly --profile minimal 2>&1 | tail -2
           cargo install cargo-fuzz --locked 2>&1 | tail -2
           cargo +nightly fuzz build 2>&1 | tail -30
@@ -18,4 +19,4 @@ jobs:
           for t in ${{ inputs.targets }}; do echo "== $t"; mkdir -p corp/$t; cargo +nightly fuzz run $t corp/$t -- -max_len=2048 -max_total_time=${{ inputs.secs }} 2>&1 | tail -40; done 2>&1 | tee out.txt
       - uses: actions/upload-artifact@v4
         if: always()
-        with: {name: out, path: "out.txt\nfuzz/artifacts", if-no-files-found: ignore}
+        with: {name: out, path: "fuzz/out.txt\nfuzz/fuzz/artifacts", if-no-files-found: ignore}
