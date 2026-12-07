@@ -1,0 +1,21 @@
+name: fz
+on:
+  workflow_dispatch:
+    inputs:
+      targets: {default: "zstddiff urlidem dnsmsg"}
+      secs: {default: "600"}
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          rustup toolchain install nightly --profile minimal 2>&1 | tail -2
+          cargo install cargo-fuzz --locked 2>&1 | tail -2
+          cargo +nightly fuzz build 2>&1 | tail -30
+          mkdir -p corp art
+          for t in ${{ inputs.targets }}; do echo "== $t"; mkdir -p corp/$t; cargo +nightly fuzz run $t corp/$t -- -max_len=2048 -max_total_time=${{ inputs.secs }} 2>&1 | tail -40; done 2>&1 | tee out.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: out, path: "out.txt\nfuzz/artifacts", if-no-files-found: ignore}
