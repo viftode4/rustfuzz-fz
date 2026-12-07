@@ -11,12 +11,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir fuzz && cp -r Cargo.toml Cargo.lock fuzz_targets src c_json c_toml fuzz/ && cd fuzz
+          mkdir fuzz && cp -r Cargo.toml Cargo.lock fuzz_targets examples src c_json c_toml fuzz/ && cd fuzz
           rustup toolchain install nightly --profile minimal 2>&1 | tail -2
           cargo install cargo-fuzz --locked 2>&1 | tail -2
           cargo +nightly fuzz build --fuzz-dir . 2>&1 | tail -30
+          cargo +nightly run --release --example z 2>&1 | tail -8 | tee out.txt
           mkdir -p corp art
-          for t in ${{ inputs.targets }}; do echo "== $t"; mkdir -p corp/$t; cargo +nightly fuzz run --fuzz-dir . $t corp/$t -- -max_len=2048 -max_total_time=${{ inputs.secs }} 2>&1 | tail -40; done 2>&1 | tee out.txt
+          for t in ${{ inputs.targets }}; do echo "== $t"; mkdir -p corp/$t; cargo +nightly fuzz run --fuzz-dir . $t corp/$t -- -max_len=2048 -max_total_time=${{ inputs.secs }} 2>&1 | tail -40; done 2>&1 | tee -a out.txt
           for f in artifacts/*/crash-*; do [ -f "$f" ] || continue; echo "## $f"; xxd "$f" | head -40; b=$(basename $(dirname $f)); ./target/x86_64-unknown-linux-gnu/release/$b "$f" 2>&1 | grep -v '^ *#' | head -15; done 2>&1 | tee -a out.txt
       - uses: actions/upload-artifact@v4
         if: always()
