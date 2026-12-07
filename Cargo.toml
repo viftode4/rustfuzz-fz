@@ -27,6 +27,8 @@ simd-json={version="0.19",features=["128bit"]}
 gf256="0.3"
 reed-solomon-erasure="6"
 toml_edit=">=0.22"
+ruzstd="0.9"
+zstd="0.13"
 [workspace]
 [[bin]]
 name="httpdate"
@@ -126,5 +128,10 @@ doc=false
 [[bin]]
 name="gfdiff"
 path="fuzz_targets/gfdiff.rs"
+test=false
+doc=false
+[[bin]]
+name="zstddiff"
+path="fuzz_targets/zstddiff.rs"
 test=false
 doc=false
